@@ -1,5 +1,5 @@
 # Use Node 22 & Alpine
-FROM node:22-alpine3.18 as base
+FROM node:22-alpine AS base
 
 # Change directory to /usr/src/app
 WORKDIR /usr/src/app
@@ -16,7 +16,7 @@ RUN mkdir -p /temp/prod
 COPY package.json package-lock.json /temp/prod/
 RUN cd /temp/prod && npm ci --omit=dev
 
-FROM base as prerelease
+FROM base AS prerelease
 
 # Copy dependencies & devDependencies from install stage
 COPY --from=install /temp/dev/node_modules node_modules
