@@ -1,7 +1,16 @@
 import * as dotenv from "dotenv";
 import app from "./app";
+import { loadStakingConfig } from "./staking/config";
 
 dotenv.config();
+
+// Fail fast on bad staking config rather than on the first request.
+try {
+	loadStakingConfig();
+} catch (e) {
+	console.error(`Invalid configuration: ${(e as Error).message}`);
+	process.exit(1);
+}
 
 /**
  * App Variables
